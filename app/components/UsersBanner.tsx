@@ -4,31 +4,12 @@ import React from "react";
 import { useLanguage } from "../context/LanguageContext";
 
 export default function UsersBanner() {
-  const { dict, language } = useLanguage();
-
+  const { dict } = useLanguage();
   return (
-    <section className="relative w-full flex justify-center bg-[#13171f] min-h-[425px] items-center px-6 overflow-hidden">
-      <div
-        className="absolute top-1/2 -translate-y-1/2 right-[-10%] w-[500px] md:w-[650px] h-[400px] pointer-events-none opacity-20 blur-[100px] rounded-full"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(249, 115, 22, 0.75) 0%, rgba(249, 115, 22, 0) 70%)",
-        }}
-      />
-
-      <div className="relative z-10 w-full max-w-[1440px] flex flex-col items-center text-center gap-4">
-        <h2 className="text-3xl md:text-[42px] font-extrabold text-white tracking-tight leading-[1.25] max-w-[700px]">
-          {language === "ar"
-            ? "مصمم للشركات المصرية الطموحة وسريعة النمو"
-            : "Designed for Growing Egyptian Companies"}
-        </h2>
-
-        <p className="text-gray-400 text-[15px] md:text-[16.5px] leading-[1.8] max-w-[720px] mt-1">
-          {language === "ar"
-            ? "صُمم Payroll Slips خصيصاً للشركات التي تعمل في مصر – يتكيف فورياً مع القوانين المحلية ويتوسع مع نمو فريقك خطوة بخطوة."
-            : "Payroll Slips is built specifically for organizations operating in Egypt – adapting to local regulations and scaling with your team as you grow."}
-        </p>
-      </div>
+    <section className="relative overflow-hidden bg-gray-900 px-4 py-16 text-center lg:min-h-[425px] lg:pt-32">
+      <div aria-hidden="true" className="absolute inset-y-0 end-0 w-1/3 bg-linear-to-l from-orange-600 to-transparent opacity-20 rtl:bg-linear-to-r" />
+      <h2 className="relative mx-auto max-w-[760px] text-[32px] leading-tight font-bold text-white sm:text-5xl sm:leading-[48px] rtl:sm:leading-[1.3]">{dict.users.bannerTitle}</h2>
+      <p className="relative mx-auto mt-6 max-w-[830px] text-lg leading-8 text-gray-400 lg:text-xl lg:leading-[32.5px]">{dict.users.bannerDesc}</p>
     </section>
   );
 }

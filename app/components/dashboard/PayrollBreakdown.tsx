@@ -1,143 +1,52 @@
 "use client";
 
 import React from "react";
-import { useLanguage } from "../../context/LanguageContext";
+import { useT } from "../../i18n/useT";
+import { money } from "../../lib/payroll";
+import { Card } from "../ui";
+
+const items = [
+  { label: "Net Salaries", amount: 118450, color: "#3b82f6" },
+  { label: "Taxes", amount: 52100, color: "#fb923c" },
+  { label: "Insurance", amount: 43500, color: "#2dd4bf" },
+];
+
+const RADIUS = 86;
+const LENGTH = 2 * Math.PI * RADIUS;
+const sum = items.reduce((s, i) => s + i.amount, 0);
+const arcs = items.map((item, i) => ({
+  ...item,
+  size: (item.amount / sum) * LENGTH,
+  start: (items.slice(0, i).reduce((s, x) => s + x.amount, 0) / sum) * LENGTH,
+}));
 
 export default function PayrollBreakdown() {
-  const { language } = useLanguage();
-  const isAr = language === "ar";
-
-  const total = "216,500";
-  const currency = isAr ? "ج.م" : "EGP";
-
-  const items = [
-    {
-      label: isAr ? "صافي الرواتب" : "Net Salaries",
-      amount: "118,450",
-      color: "bg-[#2563eb]", // royal blue
-    },
-    {
-      label: isAr ? "الضرائب" : "Taxes",
-      amount: "52,100",
-      color: "bg-[#f97316]", // orange
-    },
-    {
-      label: isAr ? "التأمينات" : "Insurance",
-      amount: "43,500",
-      color: "bg-[#14b8a6]", // teal
-    },
-  ];
-
-  // Donut chart stroke math
-  // Circumference = 2 * PI * 68 ~= 427.26
-  // Net Salaries: 118,450 / 216,500 = 54.7% => 233.7
-  // Taxes: 52,100 / 216,500 = 24.1% => 102.9
-  // Insurance: 43,500 / 216,500 = 20.1% => 85.9
-  const radius = 68;
-  const circumference = 2 * Math.PI * radius; // 427.2566
-
-  const netSalariesPct = 118450 / 216500; // 0.5471
-  const taxesPct = 52100 / 216500; // 0.2406
-  const insurancePct = 43500 / 216500; // 0.2009
-
-  const netStroke = circumference * netSalariesPct;
-  const taxesStroke = circumference * taxesPct;
-  const insuranceStroke = circumference * insurancePct;
-
-  // Offsets for stacked ring (starting from top, i.e. rotate -90)
-  // Segment 1 (Blue): start offset = 0
-  // Segment 2 (Orange): start offset = -netStroke
-  // Segment 3 (Teal): start offset = -(netStroke + taxesStroke)
-  const offsetNet = 0;
-  const offsetTaxes = -netStroke;
-  const offsetInsurance = -(netStroke + taxesStroke);
-
+  const t = useT();
   return (
-    <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-xs flex flex-col justify-between h-full">
-      <h3 className="text-base font-bold text-gray-900 mb-6">
-        {isAr ? "تفصيل الرواتب" : "Payroll Breakdown"}
-      </h3>
-
-      <div className="flex flex-col sm:flex-row items-center justify-around gap-6 my-auto">
-        {/* Donut Chart */}
-        <div className="relative w-48 h-48 flex items-center justify-center shrink-0">
-          <svg className="w-full h-full transform -rotate-90" viewBox="0 0 160 160">
-            {/* Background track circle */}
-            <circle
-              cx="80"
-              cy="80"
-              r={radius}
-              className="stroke-gray-100"
-              strokeWidth="16"
-              fill="transparent"
-            />
-            {/* Segment 1: Net Salaries (Blue) */}
-            <circle
-              cx="80"
-              cy="80"
-              r={radius}
-              stroke="#2563eb"
-              strokeWidth="16"
-              fill="transparent"
-              strokeDasharray={`${netStroke} ${circumference - netStroke}`}
-              strokeDashoffset={offsetNet}
-              strokeLinecap="round"
-              className="transition-all duration-700 ease-out"
-            />
-            {/* Segment 2: Taxes (Orange) */}
-            <circle
-              cx="80"
-              cy="80"
-              r={radius}
-              stroke="#f97316"
-              strokeWidth="16"
-              fill="transparent"
-              strokeDasharray={`${taxesStroke} ${circumference - taxesStroke}`}
-              strokeDashoffset={offsetTaxes}
-              strokeLinecap="round"
-              className="transition-all duration-700 ease-out"
-            />
-            {/* Segment 3: Insurance (Teal) */}
-            <circle
-              cx="80"
-              cy="80"
-              r={radius}
-              stroke="#14b8a6"
-              strokeWidth="16"
-              fill="transparent"
-              strokeDasharray={`${insuranceStroke} ${circumference - insuranceStroke}`}
-              strokeDashoffset={offsetInsurance}
-              strokeLinecap="round"
-              className="transition-all duration-700 ease-out"
-            />
+    <Card className="p-5 sm:p-[31px] sm:pb-10">
+      <h2 className="text-lg leading-7 font-bold">{t("Payroll Breakdown")}</h2>
+      <div className="mt-8 flex flex-col items-center gap-8 sm:flex-row">
+        <div className="relative h-48 w-48 shrink-0">
+          <svg viewBox="0 0 192 192" className="h-full w-full rotate-180" aria-hidden="true">
+            {arcs.map((a) => (
+              <circle key={a.label} cx="96" cy="96" r={RADIUS} fill="none" stroke={a.color} strokeWidth="20" strokeDasharray={`${a.size} ${LENGTH - a.size}`} strokeDashoffset={-a.start} />
+            ))}
           </svg>
-
-          {/* Center text in donut */}
-          <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-            <span className="text-lg md:text-xl font-extrabold text-gray-900 tracking-tight">
-              {total}
-            </span>
-            <span className="text-[11px] font-semibold text-gray-400">
-              {currency}
-            </span>
-          </div>
+          <p className="absolute inset-0 flex flex-col items-center justify-center">
+            <span className="text-xl leading-[25px] font-bold">216,500</span>
+            <span className="text-xs font-medium tracking-[0.6px] text-gray-400">{t("EGP")}</span>
+          </p>
         </div>
-
-        {/* Legend & Breakdown values */}
-        <div className="flex flex-col gap-4 w-full sm:w-auto min-w-[190px]">
-          {items.map((item, idx) => (
-            <div key={idx} className="flex items-center justify-between gap-4 text-xs">
-              <div className="flex items-center gap-2">
-                <span className={`w-3 h-3 rounded-full shrink-0 ${item.color}`} />
-                <span className="font-semibold text-gray-700">{item.label}</span>
-              </div>
-              <span className="font-bold text-gray-900">
-                {item.amount} {currency}
-              </span>
+        <dl className="flex w-full flex-col gap-4">
+          {items.map((item) => (
+            <div key={item.label} className="flex items-center gap-3 text-sm leading-5">
+              <span aria-hidden="true" className="h-3 w-3 shrink-0 rounded-full" style={{ background: item.color }} />
+              <dt className="flex-1 font-medium text-gray-600">{t(item.label)}</dt>
+              <dd className="font-bold">{money(item.amount)} {t("EGP")}</dd>
             </div>
           ))}
-        </div>
+        </dl>
       </div>
-    </div>
+    </Card>
   );
 }

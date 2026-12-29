@@ -2,34 +2,18 @@
 
 import React from "react";
 import { useLanguage } from "../context/LanguageContext";
+import { Button } from "./ui";
 
 export default function AboutCTA() {
   const { dict } = useLanguage();
-
+  const a = dict.about;
   return (
-    <section className="w-full flex justify-center bg-[#fff9f4] min-h-[338px] items-center px-6">
-      <div className="w-full max-w-[1440px] flex flex-col items-center text-center gap-5">
-        <h2 className="text-3xl md:text-[34px] font-extrabold text-gray-900 tracking-tight">
-          {dict.about.readyCTA}
-        </h2>
-
-        <p className="text-gray-500 text-[16px]">{dict.about.joinCTA}</p>
-
-        <div className="flex items-center gap-4 mt-4">
-          <button
-            type="button"
-            className="bg-[#f97316] text-white px-8 py-3.5 rounded-lg font-bold text-[15px] hover:bg-orange-600 transition-all shadow-lg shadow-orange-500/25 cursor-pointer"
-          >
-            {dict.about.getStartedNow}
-          </button>
-
-          <button
-            type="button"
-            className="bg-white text-gray-800 px-8 py-3.5 rounded-lg font-bold text-[15px] hover:bg-gray-50 transition-colors shadow-xs border border-gray-100 cursor-pointer"
-          >
-            {dict.about.contactSales}
-          </button>
-        </div>
+    <section className="flex flex-col items-center bg-orange-50 px-4 py-16 text-center lg:py-20">
+      <h2 className="text-[26px] leading-9 font-bold text-ink sm:text-3xl">{a.readyCTA}</h2>
+      <p className="mt-6 text-lg leading-7 text-gray-500">{a.joinCTA}</p>
+      <div className="mt-8 flex w-full flex-col justify-center gap-4 sm:flex-row">
+        <Button href="/signup" className="h-[58px] rounded-xl px-7 text-base font-bold">{a.getStartedNow}</Button>
+        <Button variant="outline" href="/contact-us" className="h-[58px] rounded-xl px-7 text-base font-bold">{a.contactSales}</Button>
       </div>
     </section>
   );

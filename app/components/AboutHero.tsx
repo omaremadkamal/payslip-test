@@ -2,31 +2,22 @@
 
 import React from "react";
 import { useLanguage } from "../context/LanguageContext";
+import { Button } from "./ui";
 
 export default function AboutHero() {
   const { dict } = useLanguage();
-
+  const a = dict.about;
   return (
-    <section className="w-full flex justify-center px-6 pt-28 pb-24 bg-gradient-to-b from-[#fff7f0] to-white min-h-[650px] items-center">
-      <div className="w-full max-w-[1440px] flex flex-col items-center text-center gap-6">
-        <h1 className="text-5xl md:text-[64px] font-extrabold text-gray-900 tracking-tight leading-[1.15]">
-          {dict.about.heroTitle1}{" "}
-          <span className="text-[#f97316]">{dict.about.heroTitleSpan1}</span>
-          <br />
-          {dict.about.heroTitle2}{" "}
-          <span className="text-[#f97316]">{dict.about.heroTitleSpan2}</span>
+    <section className="relative overflow-hidden bg-white">
+      <div aria-hidden="true" className="absolute inset-y-0 end-0 w-1/2 bg-linear-to-bl from-orange-50 to-white blur-[32px]" />
+      <div aria-hidden="true" className="absolute start-10 top-20 h-64 w-64 rounded-full bg-orange-100 opacity-50 blur-[32px]" />
+      <div className="relative mx-auto flex max-w-[1000px] flex-col items-center px-4 pt-16 pb-20 text-center lg:h-[650px] lg:pt-[151px]">
+        <h1 className="text-[40px] leading-[1.1] font-bold text-ink sm:text-6xl ltr:tracking-[-0.03em] lg:text-[72px] lg:leading-[72px] rtl:lg:leading-[1.2]">
+          {a.heroTitle1} <span className="text-brand">{a.heroTitleSpan1}</span><br />
+          {a.heroTitle2} <span className="text-brand">{a.heroTitleSpan2}</span>
         </h1>
-
-        <p className="text-gray-500 text-[17px] md:text-[18px] leading-[1.8] max-w-[850px] mt-2">
-          {dict.about.heroDesc}
-        </p>
-
-        <button
-          type="button"
-          className="mt-6 bg-[#f97316] text-white px-10 py-4 rounded-full font-bold text-[16px] hover:bg-orange-600 transition-all shadow-lg shadow-orange-500/30 cursor-pointer"
-        >
-          {dict.about.startTrial}
-        </button>
+        <p className="mt-8 max-w-[800px] text-lg leading-8 text-gray-500 lg:text-xl lg:leading-[32.5px]">{a.heroDesc}</p>
+        <Button variant="brand" href="/signup" className="mt-10 h-14 rounded-full px-[30px] text-base font-bold shadow-lg shadow-orange-500/20">{a.startTrial}</Button>
       </div>
     </section>
   );

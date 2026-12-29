@@ -7,114 +7,37 @@ export const en = {
     contactUs: "Contact Us",
     getStarted: "Get Started",
     signIn: "Sign In",
-    languageName: "English",
-    currentLangCode: "EN",
+    changeLanguage: "Change language",
+    toggleMenu: "Toggle navigation menu",
   },
   hero: {
-    titlePart1: "100% Payroll Compliance",
-    titlePart2: "with Egyptian Tax &",
-    titlePart3: "Social Insurance Laws",
+    title: "100% Payroll Compliance with Egyptian Tax & Social Insurance Laws",
     description:
-      "Run automated payroll in minutes. We handle the local regulations, taxes, and social insurance calculations so you don't have to.",
+      "An intelligent payroll system that automates salaries, taxes, and insurance calculations with real-time updates for every regulation change — no errors, no manual work.",
     startNow: "Start Now",
   },
   features: {
-    badge: "KEY FEATURES",
-    title: "Everything You Need for Effortless Payroll",
+    title: "A Smart Payroll System Built for Every Company",
     subtitle:
-      "An intelligent system built specifically for Egyptian businesses, combining accuracy, speed, and regulatory compliance in one place.",
+      "An all-in-one payroll solution designed for Egyptian businesses accurately calculating salaries, taxes, and social insurance — at any scale.",
     items: [
-      {
-        id: 1,
-        title: "All-in-One Payroll Platform",
-        description:
-          "A single system to manage salaries, taxes, and social insurance in full compliance.",
-      },
-      {
-        id: 2,
-        title: "Easy Employee Management",
-        description:
-          "Add employees manually or import via Excel with complete data control.",
-      },
-      {
-        id: 3,
-        title: "Dynamic Equation Engine",
-        description:
-          "Instant updates for tax and insurance regulations - no manual adjustments.",
-      },
-      {
-        id: 4,
-        title: "Automated Payslips Generation",
-        description:
-          "Export PDF payslips with one click and send them to employees automatically.",
-      },
-      {
-        id: 5,
-        title: "Payroll Forecast Calculator",
-        description:
-          "Simulate and calculate payroll and taxes before final approval for smart financial planning.",
-      },
-      {
-        id: 6,
-        title: "Enterprise-Grade Security",
-        description:
-          "Strict protection for payroll data with granular user permissions.",
-      },
+      { title: "All-in-One Payroll Platform", description: "A single system to manage salaries, taxes, and social insurance in full compliance." },
+      { title: "Easy Employee Management", description: "Add employees manually or import via Excel with complete data control." },
+      { title: "Dynamic Equation Engine", description: "Instant updates for tax and insurance regulations — no manual adjustments." },
+      { title: "Security & Full Control", description: "Role-based access, secure data storage, and detailed audit logs." },
+      { title: "Automated PDF Payslips", description: "Generate and send payslips to employees in one click." },
+      { title: "Payroll Sandbox Calculator", description: "Forecast payroll costs without affecting live company data." },
     ],
   },
   challenges: {
-    badge: "CHALLENGES VS SOLUTIONS",
-    title: "Old Payroll Headaches vs. The Payroll Slips Way",
-    subtitle:
-      "Why manual methods cost you time, effort, and compliance risks — and how our smart system solves them.",
-    columnOld: "The Old Way (Excel & Manual Methods)",
-    columnNew: "The Payroll Slips Way (Smart Solution)",
+    title: "Payroll Is Harder Than It Should Be",
+    subtitle: "One smart system makes payroll simple and accurate.",
     items: [
-      {
-        id: 1,
-        newTitle: "Dynamic Equation Engine",
-        newDesc:
-          "Instant updates for tax and social insurance equations whenever laws change.",
-        oldTitle: "Constant Tax & Insurance Rule Changes",
-        oldDesc:
-          "Any slight regulation change can cause massive calculation errors in spreadsheets.",
-      },
-      {
-        id: 2,
-        newTitle: "Accurate Net & Gross Calculations",
-        newDesc:
-          "100% compliant results matching official government guidelines without discrepancy.",
-        oldTitle: "Manual Net and Gross Calculations",
-        oldDesc:
-          "Exhausting manual work, frequent discrepancies, and mismatches with official guidelines.",
-      },
-      {
-        id: 3,
-        newTitle: "Multi-Company Payroll Management",
-        newDesc:
-          "A unified system to manage single or multiple business entities with ease.",
-        oldTitle: "Excel Doesn't Scale",
-        oldDesc:
-          "Hard to handle growing staff numbers or manage multiple legal entities simultaneously.",
-      },
-      {
-        id: 4,
-        newTitle: "Automated Payslips & Notifications",
-        newDesc:
-          "Generate PDF payslips and email them to employees in a single click.",
-        oldTitle: "Manual Payslips & Messaging",
-        oldDesc:
-          "Wasted hours, repetitive manual effort, and recurring human errors.",
-      },
-      {
-        id: 5,
-        newTitle: "Payroll Projection Calculator",
-        newDesc:
-          "Forecast future payroll and tax costs without altering your active company data.",
-        oldTitle: "No Forward Visibility on Costs",
-        oldDesc:
-          "Difficult to forecast total future salaries, tax liabilities, or insurance costs.",
-      },
+      { oldTitle: "Constant Changes in Tax & Insurance Laws", oldDesc: "Even small regulation changes can cause major payroll errors.", newTitle: "Smart Equation Engine", newDesc: "Automatically updates tax and insurance calculations." },
+      { oldTitle: "Manual Net & Gross Calculations", oldDesc: "Time-consuming and prone to mistakes.", newTitle: "Accurate Net & Gross Calculations", newDesc: "Results aligned with official regulations." },
+      { oldTitle: "Excel Doesn’t Scale", oldDesc: "Hard to manage growing teams or multiple companies.", newTitle: "Multi-Company Payroll Management", newDesc: "Manage one or many companies from one place." },
+      { oldTitle: "Manual Payslips & Emails", oldDesc: "Extra work and human errors.", newTitle: "Automated Payslips & Emails", newDesc: "Generate and send payslips in one click." },
+      { oldTitle: "No Clear Cost Forecasting", oldDesc: "Unclear total payroll and tax costs.", newTitle: "Payroll Forecasting Tool", newDesc: "Estimate payroll costs before running payroll." },
     ],
   },
   footer: {
@@ -125,27 +48,17 @@ export const en = {
     contactSupport: "Contact Support",
     brandDesc:
       "A smart payroll management system that helps companies automate salary calculations, ensure accuracy, and stay fully compliant with Egyptian tax and social insurance laws.",
-    productTitle: "Product",
+    hotline: "Hotline",
     companyTitle: "Company",
-    contactTitle: "Contact Us",
-    products: [
-      "Payroll Management",
-      "Tax & Insurance Engine",
-      "Payslips Generator",
-      "Payroll Calculator",
-      "Audit Trail & Logs",
-    ],
-    companies: [
-      "About System",
-      "Our Team",
-      "Careers",
-      "Press & News",
-      "Contact Us",
-    ],
-    location: "Cairo, Egypt",
-    email: "info@payrollslips.com",
-    phone: "+20 100 000 0000",
-    copyright: "© 2026 Payroll Slips. All rights reserved.",
+    companies: ["About The System", "Contact Us", "Privacy Policy", "Terms & Conditions"],
+    productTitle: "Product",
+    products: ["Payroll Management", "Net & Gross Calculator", "Payslip Generation", "Payroll Sandbox"],
+    newsletterTitle: "Subscribe to Our Newsletter",
+    newsletterDesc: "Stay updated with system enhancements and the latest Egyptian tax & social insurance regulations.",
+    emailPlaceholder: "Enter your email address",
+    subscribe: "Subscribe",
+    subscribeInvalid: "Enter a valid email address.",
+    subscribePending: "The newsletter is not connected yet.",
   },
   about: {
     heroTitle1: "Built for",
@@ -153,118 +66,126 @@ export const en = {
     heroTitle2: "Designed for",
     heroTitleSpan2: "Compliance.",
     heroDesc:
-      "Payroll Slips is a modern payroll management system built specifically for Egyptian businesses. We help companies run payroll with confidence by automating salary calculations, taxes, and social insurance – fully aligned with Egyptian regulations.",
+      "Payroll Slips is a modern payroll management system built specifically for Egyptian businesses. We help companies run payroll with confidence by automating salary calculations, taxes, and social insurance — fully aligned with Egyptian regulations.",
     startTrial: "Start Your Free Trial",
-    missionBadge: "OUR MISSION",
-    missionTitle:
-      "We remove the stress and complexity from Egyptian payroll.",
+    problemTitle: "Managing payroll shouldn’t be complicated, risky, or manual.",
+    problemDesc:
+      "That’s why we built Payroll Slips: to replace errors, uncertainty, and repetitive work with clarity and control.",
+    missionBadge: "Our Mission",
+    missionTitle: "Make payroll accurate, compliant, and stress-free for every company in Egypt.",
     missionDesc:
-      "We empower businesses to process payroll accurately and compliantly, without relying on error-prone spreadsheets or outdated software.",
+      "We believe payroll systems should adapt instantly to regulation changes, not the other way around. With Payroll Slips, businesses stay compliant without constant manual updates.",
     oldWay: "The Old Way",
     oldWayDesc: "Manual spreadsheets & risks",
     newWay: "The Payroll Slips Way",
-    newWayDesc: "Automated, compliant & fast",
+    newWayDesc: "Automated & Compliant",
     whyChooseUs: "Why Choose Us",
     makesUsDifferent: "What Makes Us Different",
-    dynamicEngine: "Dynamic Engine",
-    dynamicEngineDesc:
-      "A flexible equation engine that updates payroll calculations instantly when regulations change, ensuring accuracy.",
-    complianceTrust: "Compliance & Trust",
-    complianceTrustDesc:
-      "Built around Egyptian tax brackets and social insurance caps, giving you full confidence in legal adherence.",
-    builtForEgypt: "Built for Egypt",
-    builtForEgyptDesc:
-      "Designed specifically for Egyptian companies and payroll teams with localized workflows.",
-    whoWeServe: "WHO WE SERVE",
+    differences: [
+      { title: "Dynamic Engine", description: "A flexible equation engine that updates payroll calculations instantly when regulations change, ensuring accuracy." },
+      { title: "Compliance & Trust", description: "Every payroll run is traceable, auditable, and locked once approved — giving companies full confidence in their data." },
+      { title: "Designed for Humans", description: "From sandbox calculations to automated payslips, every feature is built to save time and reduce human error." },
+    ],
+    whoWeServe: "Who We Serve",
     builtForTitle: "Payroll Slips is built for:",
     audiences: [
-      {
-        title: "Small and Medium Businesses",
-        description: "Cost-effective solutions that scale with you.",
-      },
-      {
-        title: "Growing Companies",
-        description: "Handle complex payroll needs without the headache.",
-      },
-      {
-        title: "HR Teams",
-        description: "Manage multiple employees efficiently.",
-      },
-      {
-        title: "Compliance-First Organizations",
-        description: "Those who value accuracy and legal safety.",
-      },
+      { title: "Small and Medium Businesses", description: "Cost-effective solutions that scale with you." },
+      { title: "Growing Companies", description: "Handle complex payroll needs without the headache." },
+      { title: "HR Teams", description: "Manage multiple employees efficiently." },
+      { title: "Compliance-First Organizations", description: "Those who value accuracy and legal safety." },
     ],
+    visionTitle: "Our Vision",
+    vision1:
+      "We aim to become the leading payroll platform for Egyptian businesses — setting a new standard for compliance, reliability, and ease of use.",
+    vision2:
+      "As regulations evolve, Payroll Slips will continue to evolve with them, so our customers can focus on growing their business, not fixing payroll issues.",
     readyCTA: "Ready to simplify your payroll?",
-    joinCTA:
-      "Join thousands of Egyptian companies who trust us with their payroll.",
+    joinCTA: "Join thousands of Egyptian companies who trust us with their payroll.",
     getStartedNow: "Get Started Now",
     contactSales: "Contact Sales",
   },
   contact: {
     heroTitle: "Get in Touch",
     heroDesc:
-      "We're here to help you manage your payroll seamlessly. Have a question or need support? Drop us a line.",
+      "We’re here to help you manage your payroll seamlessly. Have a question or need support? Drop us a line.",
+    infoTitle: "Contact Information",
+    infoDesc:
+      "Whether you're a current customer or just interested in learning more, we'd love to hear from you.",
+    salesTitle: "Chat with Sales",
+    salesDesc: "Speak to our friendly team.",
+    visitTitle: "Visit us",
+    visitDesc: "Visit our office HQ.",
+    address1: "123 Business Park, New Cairo",
+    address2: "Cairo, Egypt",
+    callTitle: "Call us",
+    callDesc: "Sun-Thu from 9am to 5pm.",
     firstName: "First Name",
     lastName: "Last Name",
-    email: "Email Address",
+    email: "Work Email",
     subject: "Subject",
-    message: "Your Message",
+    subjects: ["Request a Demo", "Technical Support", "Pricing", "Other"],
+    message: "Message",
     firstNamePlaceholder: "John",
     lastNamePlaceholder: "Doe",
-    emailPlaceholder: "john@company.com",
-    subjectPlaceholder: "How can we help?",
-    messagePlaceholder: "Tell us about your payroll needs...",
+    emailPlaceholder: "name@company.com",
+    messagePlaceholder: "How can we help you?",
     sendMessage: "Send Message",
-    alertIncomplete:
-      "Error: Incomplete data! Please fill in all fields first.",
-    alertInvalidEmail: "Error: Invalid email address format!",
-    alertSuccess:
-      "Success: Your data has been verified and message sent!",
-    toastIncomplete:
-      "Data is incomplete, please fill in all required fields!",
-    toastInvalidEmail:
-      "Please enter a valid email address (name@domain.com)!",
-    toastSuccess:
-      "Your message has been received successfully, we will contact you soon!",
+    errorTitle: "Please check the form",
+    infoToastTitle: "Your details look good",
+    close: "Close notification",
+    toastIncomplete: "Please fill in all the fields.",
+    toastInvalidEmail: "Please enter a valid email address (name@domain.com).",
+    toastPending: "The form is not connected to an inbox yet, so nothing was sent.",
     faqTitle: "Frequently Asked Questions",
     faqs: [
-      {
-        question: "Is Payroll Slips compliant with Egyptian laws?",
-        answer:
-          "Yes, Payroll Slips is continuously updated to stay fully compliant with the latest Egyptian income tax laws, social insurance regulations, and labor legislation.",
-      },
-      {
-        question: "Can I import employee data from Excel?",
-        answer:
-          "Yes, you can easily bulk import employee records, salary structures, and variable allowances or deductions via Excel/CSV templates with automatic validation.",
-      },
-      {
-        question: "Is there a free trial available?",
-        answer:
-          "Yes, we provide a personalized demo and a free trial sandbox environment so you can test calculations and explore all system features safely.",
-      },
+      { question: "Is Payroll Slips compliant with Egyptian laws?", answer: "Yes, Payroll Slips is continuously updated to stay fully compliant with the latest Egyptian income tax laws, social insurance regulations, and labor legislation." },
+      { question: "Can I import employee data from Excel?", answer: "Yes, you can easily bulk import employee records, salary structures, and variable allowances or deductions via Excel/CSV templates with automatic validation." },
+      { question: "Is there a free trial available?", answer: "Yes, we provide a personalized demo and a free trial sandbox environment so you can test calculations and explore all system features safely." },
     ],
   },
   users: {
     heroTitle: "Built for the People Who Run Payroll Every Day",
     heroDesc:
       "Payroll Slips is designed around the real needs of the people responsible for payroll accuracy, compliance, and employee trust. Whether you manage payroll operations or oversee the entire organization, our system adapts to your role.",
-    hrBadge: "FOR HR & PAYROLL TEAMS",
-    hrTitle: "Empowering HR Professionals with Automation",
-    hrDesc:
-      "Eliminate tedious manual spreadsheet calculations. Focus on people while Payroll Slips takes care of taxes, insurance, and payroll slips.",
-    adminBadge: "FOR BUSINESS OWNERS & ADMINS",
-    adminTitle: "Total Visibility, Control & Peace of Mind",
-    adminDesc:
-      "Gain real-time insights into company payroll expenses, ensure full statutory compliance, and mitigate financial penalties.",
-    alignmentBadge: "ORGANIZATIONAL ALIGNMENT",
-    alignmentTitle: "Bridging the Gap Between HR and Leadership",
-    alignmentDesc:
-      "A single source of truth for payroll data that connects operations with leadership seamlessly.",
-    bannerTitle: "Experience effortless payroll management today.",
+    result: "Result",
+    hr: {
+      badge: "For HR Teams",
+      title: "Turn Payroll From a Monthly Burden Into a Simple Process",
+      description:
+        "HR teams deal with constant pressure: salary accuracy, employee questions, regulation changes, and tight deadlines. Payroll Slips removes the manual work and uncertainty from your day.",
+      items: [
+        { title: "Accurate Salary Calculations", description: "Automatic net and gross calculations based on the latest tax and insurance rules." },
+        { title: "Employee Management Made Easy", description: "Add, update, or import employees in bulk with clear status tracking." },
+        { title: "Payslips in One Click", description: "Generate and resend payslips instantly, without recalculating." },
+        { title: "Sandbox Calculator", description: "Test salary scenarios safely without affecting real data." },
+      ],
+      result: "HR spends less time fixing mistakes and more time supporting people.",
+      imageAlt: "HR professional working at her desk",
+    },
+    admin: {
+      badge: "For Organization Admins",
+      title: "Full Visibility, Full Control — Without Micromanaging",
+      description:
+        "Organization Admins need confidence that payroll is accurate, compliant, and under control — without being involved in every detail. Payroll Slips gives you high-level clarity.",
+      items: [
+        { title: "Clear Payroll Overview", description: "Instantly see total payroll cost, taxes, insurance, and employee counts." },
+        { title: "Controlled Payroll Runs", description: "Payroll is calculated, reviewed, and approved through structured runs." },
+        { title: "Compliance by Design", description: "Calculations follow approved tax equations, reducing legal risk." },
+        { title: "Reports You Can Trust", description: "Export payroll, tax, and insurance reports for accounting or audits." },
+      ],
+      result: "You stay informed and compliant without getting pulled into operational details.",
+      imageAlt: "Organization admin showing the payroll dashboard",
+    },
+    alignmentTitle: "One System, Two Roles — Perfectly Aligned",
+    alignmentDesc: "Payroll Slips bridges the gap between HR execution and organizational oversight.",
+    alignment: [
+      { title: "HR teams work faster", description: "Fewer errors, less manual work" },
+      { title: "Admins gain visibility", description: "Confidence in every number" },
+      { title: "Employees are happy", description: "Clear, consistent payslips" },
+      { title: "Compliance assured", description: "Auditable and traceable runs" },
+    ],
+    bannerTitle: "Designed for Growing Egyptian Companies",
     bannerDesc:
-      "Join modern Egyptian businesses transforming their payroll workflows with Payroll Slips.",
-    bannerButton: "Get Started Now",
+      "Payroll Slips is built specifically for organizations operating in Egypt — adapting to local regulations and scaling with your team as you grow.",
   },
 };
