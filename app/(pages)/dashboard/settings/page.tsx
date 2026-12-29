@@ -3,26 +3,33 @@
 import { useEffect, useState } from "react";
 import { useT } from "@/app/i18n/useT";
 import { useAppData } from "@/app/context/AppDataContext";
-import { Field, Input, isEmail } from "@/app/components/ui";
+import { authClient, authMessage } from "@/app/lib/auth-client";
+import { initials } from "@/app/lib/data";
+import { Field, Input } from "@/app/components/ui";
 import SettingsCard from "@/app/components/settings/SettingsCard";
 
 const label = "text-sm leading-5 font-bold text-gray-700";
 
-export default function ProfileSettingsPage() {
+type User = typeof authClient.$Infer.Session.user;
+
+function ProfileForm({ user }: { user: User }) {
   const t = useT();
   const { notify } = useAppData();
-  const [form, setForm] = useState({ first: "Abdelrahman", last: "Wael", email: "abdelrahman@stitch.io" });
+  const [form, setForm] = useState(() => {
+    const [first, ...rest] = user.name.split(" ");
+    return { first, last: rest.join(" ") };
+  });
   const [avatar, setAvatar] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
   useEffect(() => () => { if (avatar) URL.revokeObjectURL(avatar); }, [avatar]);
 
-  const save = () => {
+  const save = async () => {
     const next: Record<string, string> = {};
     if (!form.first.trim()) next.first = t("This field is required.");
-    if (!form.last.trim()) next.last = t("This field is required.");
-    if (!isEmail(form.email)) next.email = t("Enter a valid email address.");
     setErrors(next);
-    if (!Object.keys(next).length) notify(t("Changes kept for this visit. Saving needs a backend."));
+    if (Object.keys(next).length) return;
+    const { error } = await authClient.updateUser({ name: `${form.first.trim()} ${form.last.trim()}`.trim() });
+    notify(t(error ? authMessage(error) : "Changes saved."));
   };
   const pick = (file?: File) => {
     if (!file) return;
@@ -30,8 +37,8 @@ export default function ProfileSettingsPage() {
     setErrors((e) => ({ ...e, avatar: ok ? "" : t("Choose a JPG, GIF or PNG up to 800K.") }));
     if (ok) setAvatar(URL.createObjectURL(file));
   };
-  const text = (key: keyof typeof form, title: string, className = "") => (
-    <Field label={t(title)} labelClass={label} gap="gap-1" className={className} error={errors[key]}>
+  const text = (key: keyof typeof form, title: string) => (
+    <Field label={t(title)} labelClass={label} gap="gap-1" error={errors[key]}>
       {(id) => <Input id={id} size="md" value={form[key]} onChange={(e) => setForm({ ...form, [key]: e.target.value })} />}
     </Field>
   );
@@ -43,7 +50,7 @@ export default function ProfileSettingsPage() {
           // eslint-disable-next-line @next/next/no-img-element
           <img src={avatar} alt={t("Your avatar")} className="h-20 w-20 shrink-0 rounded-full object-cover shadow-md" />
         ) : (
-          <span aria-hidden="true" className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full border-4 border-white bg-orange-100 text-2xl font-bold text-orange-600 shadow-md">AW</span>
+          <span aria-hidden="true" className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full border-4 border-white bg-orange-100 text-2xl font-bold text-orange-600 shadow-md">{initials(user.name)}</span>
         )}
         <div>
           <label className="cursor-pointer rounded text-sm leading-5 font-bold text-orange-600 hover:underline focus-within:outline-2 focus-within:outline-brand">
@@ -57,11 +64,18 @@ export default function ProfileSettingsPage() {
       <div className="mt-6 grid gap-6 sm:grid-cols-2">
         {text("first", "First Name")}
         {text("last", "Last Name")}
-        {text("email", "Email Address", "sm:col-span-2")}
+        <Field label={t("Email Address")} labelClass={label} gap="gap-1" className="sm:col-span-2" hint={t("Your login email cannot be changed here yet.")}>
+          {(id) => <Input id={id} size="md" readOnly className="bg-gray-50! text-gray-500!" value={user.email} />}
+        </Field>
         <Field label={t("Job Title")} labelClass={label} gap="gap-1" className="sm:col-span-2" hint={t("Your role is managed by the super admin.")}>
-          {(id) => <Input id={id} size="md" readOnly className="bg-gray-50! text-gray-500!" value={t("Organization Admin")} />}
+          {(id) => <Input id={id} size="md" readOnly className="bg-gray-50! text-gray-500!" value={user.jobTitle || t("Organization Admin")} />}
         </Field>
       </div>
     </SettingsCard>
   );
+}
+
+export default function ProfileSettingsPage() {
+  const { data } = authClient.useSession();
+  return data ? <ProfileForm key={data.user.id} user={data.user} /> : null;
 }

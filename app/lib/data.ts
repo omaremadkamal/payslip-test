@@ -210,7 +210,6 @@ export const ALL_PERMISSIONS = [
 ];
 
 export function initials(name: string) {
-  if (name === "Abdelrahman") return "AW";
   const parts = name.replace(/[^\p{L}\s-]/gu, "").split(/[\s-]+/).filter(Boolean);
   return ((parts[0]?.[0] ?? "") + (parts[1]?.[0] ?? "")).toUpperCase();
 }
