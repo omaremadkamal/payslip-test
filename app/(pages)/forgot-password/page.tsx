@@ -5,21 +5,27 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/app/context/LanguageContext";
 import { useT } from "@/app/i18n/useT";
-import { useAppData } from "@/app/context/AppDataContext";
+import { authClient, authMessage } from "@/app/lib/auth-client";
 import { Field, FigmaIcon, Input, isEmail } from "@/app/components/ui";
 
 function ForgotPasswordPageContent() {
   const { dir } = useLanguage();
   const t = useT();
-  const { notify } = useAppData();
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
+  const [sent, setSent] = useState(false);
+  const [busy, setBusy] = useState(false);
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     const valid = isEmail(email);
     setError(valid ? "" : t("Enter a valid email address."));
-    if (valid) notify(t("Email sending is not connected yet."));
+    if (!valid) return;
+    setBusy(true);
+    const result = await authClient.requestPasswordReset({ email: email.trim(), redirectTo: "/reset-password" });
+    setBusy(false);
+    if (result.error) setError(t(authMessage(result.error)));
+    else setSent(true);
   };
 
   return (
@@ -40,7 +46,8 @@ function ForgotPasswordPageContent() {
             <Field label={t("Work Email Address")} labelClass="text-sm leading-[21px] font-medium text-[#111418]" gap="gap-2.5" error={error}>
               {(id) => <Input id={id} type="email" autoComplete="email" size="lg" className="h-14! border-[#dbe0e6]" placeholder={t("e.g. name@company.com")} value={email} onChange={(e) => setEmail(e.target.value)} />}
             </Field>
-            <button type="submit" className="mt-2 h-12 rounded-lg bg-brand text-base font-bold text-white hover:bg-brand-dark">{t("Send Reset Link")}</button>
+            {sent && <p role="status" className="rounded-lg bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{t("If an account uses this email, a reset link is on its way.")}</p>}
+            <button type="submit" disabled={busy} className="mt-2 h-12 rounded-lg bg-brand text-base font-bold text-white hover:bg-brand-dark disabled:opacity-60">{t("Send Reset Link")}</button>
             <Link href="/login" className="mx-auto flex items-center gap-2 text-sm font-bold text-[#111418]">
               <FigmaIcon name="arrow-left-dark" width={20} height={24} className="flip-rtl" />
               {t("Return to Login")}

@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useT } from "@/app/i18n/useT";
 import { useAppData } from "@/app/context/AppDataContext";
 import { Card, Field } from "@/app/components/ui";
+import { authClient, authMessage } from "@/app/lib/auth-client";
 import { PasswordInput } from "@/app/components/auth/AuthParts";
 import SettingsCard from "@/app/components/settings/SettingsCard";
 
@@ -16,13 +17,17 @@ function SecurityPageContent() {
   const [form, setForm] = useState({ current: "", next: "", confirm: "" });
   const [errors, setErrors] = useState<Record<string, string>>({});
 
-  const save = () => {
+  const save = async () => {
     const e: Record<string, string> = {};
     if (!form.current) e.current = t("Enter your password.");
     if (form.next.length < 8) e.next = t("Must be at least 8 characters");
     if (!form.confirm || form.confirm !== form.next) e.confirm = t("Passwords do not match.");
     setErrors(e);
-    if (!Object.keys(e).length) notify(t("Password changes are not connected yet."));
+    if (Object.keys(e).length) return;
+    const { error } = await authClient.changePassword({ currentPassword: form.current, newPassword: form.next, revokeOtherSessions: true });
+    if (error) return setErrors({ current: t(authMessage(error)) });
+    setForm({ current: "", next: "", confirm: "" });
+    notify(t("Password changed. Other devices were signed out."));
   };
 
   return (

@@ -4,20 +4,22 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useT } from "../../i18n/useT";
+import { authClient, authMessage } from "../../lib/auth-client";
 import { Field, Input, isEmail } from "../ui";
 import { AuthShell, LegalLinks, PasswordInput } from "./AuthParts";
 
-type Key = "first" | "second" | "email" | "password" | "confirm" | "terms";
+type Key = "first" | "second" | "email" | "password" | "confirm" | "terms" | "form";
 
 export default function SignupScreen({ join = false }: { join?: boolean }) {
   const t = useT();
   const router = useRouter();
   const [form, setForm] = useState({ first: "", second: "", email: "", password: "", confirm: "", terms: false });
   const [errors, setErrors] = useState<Partial<Record<Key, string>>>({});
+  const [busy, setBusy] = useState(false);
   const set = (key: Key, value: string | boolean) => setForm((f) => ({ ...f, [key]: value }));
   const label = "text-sm leading-5 font-medium text-gray-700";
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     const next: typeof errors = {};
     if (!form.first.trim()) next.first = t("This field is required.");
@@ -27,7 +29,19 @@ export default function SignupScreen({ join = false }: { join?: boolean }) {
     if (form.confirm !== form.password || !form.confirm) next.confirm = t("Passwords do not match.");
     if (!form.terms) next.terms = t("Please accept the terms to continue.");
     setErrors(next);
-    if (Object.keys(next).length === 0) router.push(join ? "/dashboard" : "/onboarding");
+    if (Object.keys(next).length) return;
+    setBusy(true);
+    const first = form.first.trim();
+    const second = form.second.trim();
+    const { error } = await authClient.signUp.email({
+      name: join ? first : `${first} ${second}`,
+      email: form.email.trim(),
+      password: form.password,
+      ...(join && { jobTitle: second }),
+    });
+    setBusy(false);
+    if (error) return setErrors({ form: t(authMessage(error)) });
+    router.push(join ? "/organizations" : "/onboarding");
   };
 
   return (
@@ -74,7 +88,8 @@ export default function SignupScreen({ join = false }: { join?: boolean }) {
             </label>
             {errors.terms && <p role="alert" className="mt-1 text-xs text-red-600">{errors.terms}</p>}
           </div>
-          <button type="submit" className="h-[46px] rounded-lg bg-brand text-sm font-bold text-white shadow-sm hover:bg-brand-dark">{t("Create Account")}</button>
+          {errors.form && <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{errors.form}</p>}
+          <button type="submit" disabled={busy} className="h-[46px] rounded-lg bg-brand text-sm font-bold text-white shadow-sm hover:bg-brand-dark disabled:opacity-60">{t("Create Account")}</button>
         </form>
 
         <div className="flex flex-col items-center gap-3">
