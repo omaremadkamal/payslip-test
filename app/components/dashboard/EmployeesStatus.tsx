@@ -1,90 +1,33 @@
 "use client";
 
 import React from "react";
-import { useLanguage } from "../../context/LanguageContext";
+import { useT } from "../../i18n/useT";
+import { Card, FigmaIcon } from "../ui";
+
+// Bar widths follow the design, where small groups are drawn slightly larger to stay visible.
+const rows = [
+  { label: "Active", count: 29, width: 90, color: "bg-[#2dd4bf]", icon: "status-active", w: 26, h: 24 },
+  { label: "Resigned", count: 2, width: 10, color: "bg-orange-400", icon: "status-resigned", w: 26, h: 26 },
+  { label: "Terminated", count: 1, width: 5, color: "bg-[#fb4c3c]", icon: "status-terminated", w: 28, h: 28 },
+];
 
 export default function EmployeesStatus() {
-  const { language } = useLanguage();
-  const isAr = language === "ar";
-
-  const totalEmployees = 32;
-
-  const statuses = [
-    {
-      id: "active",
-      label: isAr ? "نشط" : "Active",
-      count: 29,
-      percentage: (29 / totalEmployees) * 100, // ~90.6%
-      barColor: "bg-[#2dd4bf]", // bright mint/turquoise
-      iconBg: "bg-emerald-50 text-emerald-500",
-      icon: (
-        <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
-        </svg>
-      ),
-    },
-    {
-      id: "resigned",
-      label: isAr ? "مستقيل" : "Resigned",
-      count: 2,
-      percentage: (2 / totalEmployees) * 100, // ~6.2%
-      barColor: "bg-[#f97316]", // orange
-      iconBg: "bg-amber-50 text-amber-500",
-      icon: (
-        <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-        </svg>
-      ),
-    },
-    {
-      id: "terminated",
-      label: isAr ? "منهي خدمته" : "Terminated",
-      count: 1,
-      percentage: (1 / totalEmployees) * 100, // ~3.1%
-      barColor: "bg-[#ef4444]", // red
-      iconBg: "bg-rose-50 text-rose-500",
-      icon: (
-        <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-        </svg>
-      ),
-    },
-  ];
-
+  const t = useT();
   return (
-    <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-xs flex flex-col justify-between h-full">
-      <h3 className="text-base font-bold text-gray-900 mb-6">
-        {isAr ? "حالة الموظفين" : "Employees Status"}
-      </h3>
-
-      <div className="flex flex-col gap-6 my-auto">
-        {statuses.map((item) => (
-          <div key={item.id} className="flex items-center gap-4">
-            {/* Icon + Label */}
-            <div className="flex items-center gap-2.5 w-28 shrink-0">
-              <div className={`w-6 h-6 rounded-md flex items-center justify-center shrink-0 ${item.iconBg}`}>
-                {item.icon}
-              </div>
-              <span className="text-xs font-semibold text-gray-700">
-                {item.label}
-              </span>
-            </div>
-
-            {/* Progress Track */}
-            <div className="flex-1 h-3 bg-gray-100 rounded-full overflow-hidden relative">
-              <div
-                className={`h-full rounded-full transition-all duration-700 ${item.barColor}`}
-                style={{ width: `${item.percentage}%` }}
-              />
-            </div>
-
-            {/* Count */}
-            <span className="text-xs font-bold text-gray-900 w-6 text-right shrink-0">
-              {item.count}
+    <Card className="p-5 sm:p-[31px] xl:min-h-[348px]">
+      <h2 className="text-lg leading-7 font-bold">{t("Employees Status")}</h2>
+      <ul className="mt-9 flex flex-col gap-10">
+        {rows.map((r) => (
+          <li key={r.label} className="flex items-center gap-3 text-sm leading-5 sm:gap-4">
+            <span className="flex w-7 justify-center"><FigmaIcon name={r.icon} width={r.w} height={r.h} /></span>
+            <span className="w-[84px] shrink-0 font-medium text-gray-600 sm:w-24">{t(r.label)}</span>
+            <span aria-hidden="true" className="h-3 flex-1 overflow-hidden rounded-full bg-gray-100">
+              <span className={`block h-full rounded-full ${r.color}`} style={{ width: `${r.width}%` }} />
             </span>
-          </div>
+            <span className="w-6 text-end font-bold sm:w-10">{r.count}</span>
+          </li>
         ))}
-      </div>
-    </div>
+      </ul>
+    </Card>
   );
 }

@@ -1,78 +1,24 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import { useLanguage } from "../context/LanguageContext";
+import { Icon } from "./ui";
 
 export default function ContactFAQ() {
-  const { dict, isRTL } = useLanguage();
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
-
-  const toggleFAQ = (index: number) => {
-    setOpenIndex(openIndex === index ? null : index);
-  };
-
+  const { dict } = useLanguage();
   return (
-    <section
-      dir={isRTL ? "rtl" : "ltr"}
-      className="w-full flex justify-center py-20 px-6 lg:px-12 bg-white"
-    >
-      <div className="w-full max-w-[800px] flex flex-col items-center gap-12">
-        <h2 className="text-3xl md:text-[34px] font-extrabold text-gray-900 tracking-tight text-center">
-          {dict.contact.faqTitle}
-        </h2>
-
-        <div className="w-full flex flex-col gap-4">
-          {dict.contact.faqs.map((faq, index) => {
-            const isOpen = openIndex === index;
-            return (
-              <div
-                key={index}
-                className="w-full bg-[#f8fafc]/80 border border-gray-100 rounded-2xl overflow-hidden transition-all duration-200"
-              >
-                <button
-                  type="button"
-                  onClick={() => toggleFAQ(index)}
-                  className="w-full flex items-center justify-between p-6 text-left focus:outline-none cursor-pointer"
-                >
-                  <span
-                    className={`text-[15px] md:text-[16px] font-bold text-gray-900 ${
-                      isRTL ? "pl-4 text-right" : "pr-4 text-left"
-                    }`}
-                  >
-                    {faq.question}
-                  </span>
-                  <div className="shrink-0 text-gray-400">
-                    <svg
-                      className={`w-5 h-5 transition-transform duration-300 ${
-                        isOpen ? "rotate-180 text-[#f97316]" : ""
-                      }`}
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M19 9l-7 7-7-7"
-                      />
-                    </svg>
-                  </div>
-                </button>
-
-                {isOpen && (
-                  <div
-                    className={`px-6 pb-6 text-gray-500 text-[14px] md:text-[15px] leading-relaxed border-t border-gray-100/60 pt-4 ${
-                      isRTL ? "text-right" : "text-left"
-                    }`}
-                  >
-                    {faq.answer}
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
+    <section className="bg-white px-4 py-16 lg:py-24">
+      <h2 className="text-center text-[26px] leading-9 font-bold text-gray-900 sm:text-3xl">{dict.contact.faqTitle}</h2>
+      <div className="mx-auto mt-12 flex max-w-[720px] flex-col gap-6">
+        {dict.contact.faqs.map((faq) => (
+          <details key={faq.question} className="group rounded-2xl border border-gray-100 bg-gray-50">
+            <summary className="flex list-none items-center justify-between gap-4 rounded-2xl p-6 text-base leading-7 font-bold text-gray-900 sm:text-lg [&::-webkit-details-marker]:hidden">
+              {faq.question}
+              <Icon name="chevron-down" className="w-5 h-5 text-gray-500 transition-transform group-open:rotate-180" />
+            </summary>
+            <p className="px-6 pb-6 text-base leading-6 text-gray-500">{faq.answer}</p>
+          </details>
+        ))}
       </div>
     </section>
   );

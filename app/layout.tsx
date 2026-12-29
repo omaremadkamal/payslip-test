@@ -1,16 +1,29 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { LanguageProvider } from "./context/LanguageContext";
+import { AppDataProvider } from "./context/AppDataContext";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const latin = localFont({
+  src: "./fonts/PlusJakartaSans.woff2",
+  variable: "--font-latin",
+  weight: "200 800",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const inter = localFont({
+  src: "./fonts/Inter.woff2",
+  variable: "--font-inter",
+  weight: "100 900",
+});
+
+const arabic = localFont({
+  src: [
+    { path: "./fonts/Tajawal-400.woff2", weight: "400" },
+    { path: "./fonts/Tajawal-500.woff2", weight: "500" },
+    { path: "./fonts/Tajawal-700.woff2", weight: "700" },
+  ],
+  variable: "--font-arabic",
+  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {
@@ -24,10 +37,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${latin.variable} ${inter.variable} ${arabic.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <LanguageProvider>{children}</LanguageProvider>
+        <LanguageProvider>
+          <AppDataProvider>{children}</AppDataProvider>
+        </LanguageProvider>
       </body>
     </html>
   );

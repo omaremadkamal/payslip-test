@@ -1,141 +1,65 @@
 "use client";
 
 import React, { useState } from "react";
-import { useLanguage } from "../../context/LanguageContext";
+import { useT } from "../../i18n/useT";
+import { Card, Icon } from "../ui";
+
+/** Positions read from the Figma chart: y is a percentage from the top of the plot. */
+const points = [
+  { month: "Nov", y: 55 },
+  { month: "Dec", y: 55 },
+  { month: "Jan", y: 47 },
+  { month: "Feb", y: 40 },
+  { month: "Apr", y: 33 },
+];
+const axis = ["200,000", "150,000", "100,000", "50,000"];
 
 export default function PayrollTrend() {
-  const { language } = useLanguage();
-  const isAr = language === "ar";
-
-  const [timeRange, setTimeRange] = useState("Last 6 Months");
-
-  // Trend data points matching the graph in the screenshot:
-  // Points across: Nov, Dec, Jan, Feb, Apr (with point on Apr at 216,500)
-  // Value range: 0 -> 200,000+
-  const months = isAr
-    ? ["نوفمبر", "ديسمبر", "يناير", "فبراير", "أبريل"]
-    : ["Nov", "Dec", "Jan", "Feb", "Apr"];
-
-  // Coordinates inside 460 x 180 SVG:
-  // Y-axis levels: 200,000 EGP (y=30), 150,000 EGP (y=70), 100,000 EGP (y=110), 50,000 EGP (y=150)
-  // Nov: ~105,000 -> x=30, y=106
-  // Dec: ~105,000 -> x=135, y=106
-  // Jan: ~135,000 -> x=235, y=82
-  // Feb: ~145,000 -> x=335, y=74
-  // Apr: ~155,000 -> x=430, y=66
-
-  const points = [
-    { x: 30, y: 106, val: "105,000" },
-    { x: 135, y: 106, val: "105,000" },
-    { x: 235, y: 82, val: "135,000" },
-    { x: 335, y: 74, val: "145,000" },
-    { x: 430, y: 66, val: "216,500" },
-  ];
-
-  const pathD = `M ${points[0].x} ${points[0].y} C 80 106, 95 106, ${points[1].x} ${points[1].y} C 175 106, 195 85, ${points[2].x} ${points[2].y} C 275 80, 295 75, ${points[3].x} ${points[3].y} C 375 73, 395 68, ${points[4].x} ${points[4].y}`;
-
-  const areaD = `${pathD} L ${points[4].x} 170 L ${points[0].x} 170 Z`;
+  const t = useT();
+  const [range, setRange] = useState(5);
+  const shown = points.slice(-range).map((p, i, list) => ({ ...p, x: (i / (list.length - 1)) * 100 }));
+  const line = shown.reduce((d, p, i) => {
+    if (!i) return `M ${p.x} ${p.y}`;
+    const q = shown[i - 1];
+    const mid = (q.x + p.x) / 2;
+    return `${d} C ${mid} ${q.y}, ${mid} ${p.y}, ${p.x} ${p.y}`;
+  }, "");
+  const last = shown[shown.length - 1];
 
   return (
-    <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-xs flex flex-col justify-between h-full">
-      {/* Header with Title and Dropdown */}
-      <div className="flex items-center justify-between mb-4">
-        <h3 className="text-base font-bold text-gray-900">
-          {isAr ? "اتجاه الرواتب الشهري" : "Monthly Payroll Trend"}
-        </h3>
-
-        <div className="relative">
-          <select
-            value={timeRange}
-            onChange={(e) => setTimeRange(e.target.value)}
-            className="text-xs font-semibold text-gray-600 bg-gray-50 border border-gray-200 rounded-lg px-3 py-1.5 pr-7 appearance-none cursor-pointer hover:bg-gray-100 transition-colors focus:outline-none"
-          >
-            <option value="Last 6 Months">
-              {isAr ? "آخر 6 أشهر" : "Last 6 Months"}
-            </option>
-            <option value="Last 12 Months">
-              {isAr ? "آخر 12 شهر" : "Last 12 Months"}
-            </option>
-            <option value="This Year">
-              {isAr ? "العام الحالي" : "This Year"}
-            </option>
+    <Card className="p-5 sm:p-[31px] sm:pb-7">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-lg leading-7 font-bold">{t("Monthly Payroll Trend")}</h2>
+        <span className="relative">
+          <select aria-label={t("Time range")} value={range} onChange={(e) => setRange(Number(e.target.value))} className="h-[34px] appearance-none rounded-lg border border-gray-200 bg-white ps-3 pe-8 text-xs font-medium text-gray-600">
+            <option value={5}>{t("Last 6 Months")}</option>
+            <option value={3}>{t("Last 3 Months")}</option>
           </select>
-          <div className="absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400">
-            <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-            </svg>
-          </div>
-        </div>
-      </div>
-
-      {/* Top right highlighted badge (216,500 EGP) */}
-      <div className="flex justify-end mb-1">
-        <span className="text-[11px] font-bold text-gray-800 bg-gray-100 border border-gray-200/60 px-2.5 py-0.5 rounded-md shadow-2xs">
-          216,500 {isAr ? "ج.م" : "EGP"}
+          <Icon name="chevron-down" className="pointer-events-none absolute end-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-gray-600" />
         </span>
       </div>
-
-      {/* Line Chart Area */}
-      <div className="relative w-full h-48 mt-2">
-        {/* Y-axis grid labels */}
-        <div className="absolute left-0 top-0 bottom-6 w-16 flex flex-col justify-between text-[10px] text-gray-400 select-none">
-          <span>200,000 {isAr ? "ج.م" : "EGP"}</span>
-          <span>150,000 {isAr ? "ج.م" : "EGP"}</span>
-          <span>100,000 {isAr ? "ج.م" : "EGP"}</span>
-          <span>50,000 {isAr ? "ج.م" : "EGP"}</span>
+      {/* Charts read left to right in both languages. */}
+      <div dir="ltr" className="mt-12 flex gap-4" role="img" aria-label={t("Payroll cost rises from November to April and ends at 216,500 EGP.")}>
+        <div className="flex h-[181px] w-[63px] shrink-0 flex-col justify-between text-[10px] leading-[15px] text-gray-400">
+          {axis.map((a) => <span key={a} className="whitespace-nowrap">{a} {t("EGP")}</span>)}
         </div>
-
-        {/* Chart SVG with gridlines */}
-        <div className="ml-16 h-full relative">
-          <svg className="w-full h-[150px] overflow-visible" viewBox="0 0 460 180" preserveAspectRatio="none">
-            <defs>
-              <linearGradient id="trendGradient" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#3b82f6" stopOpacity="0.15" />
-                <stop offset="100%" stopColor="#3b82f6" stopOpacity="0.0" />
-              </linearGradient>
-            </defs>
-
-            {/* Horizontal Gridlines */}
-            <line x1="0" y1="30" x2="460" y2="30" stroke="#f3f4f6" strokeDasharray="3 3" />
-            <line x1="0" y1="70" x2="460" y2="70" stroke="#f3f4f6" strokeDasharray="3 3" />
-            <line x1="0" y1="110" x2="460" y2="110" stroke="#f3f4f6" strokeDasharray="3 3" />
-            <line x1="0" y1="150" x2="460" y2="150" stroke="#f3f4f6" strokeDasharray="3 3" />
-
-            {/* Gradient Fill under the curve */}
-            <path d={areaD} fill="url(#trendGradient)" />
-
-            {/* Main Trend Line */}
-            <path
-              d={pathD}
-              fill="none"
-              stroke="#3b82f6"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-            />
-
-            {/* Dot circles for each month */}
-            {points.map((pt, i) => (
-              <circle
-                key={i}
-                cx={pt.x}
-                cy={pt.y}
-                r="4.5"
-                fill="#ffffff"
-                stroke="#3b82f6"
-                strokeWidth="2"
-                className="hover:r-6 transition-all cursor-pointer"
-              />
+        <div className="min-w-0 flex-1">
+          <div className="relative h-[181px] border-b border-l border-dashed border-gray-200">
+            {[0, 33, 66].map((y) => <span key={y} className="absolute inset-x-0 border-t border-dashed border-gray-100" style={{ top: `${y}%` }} />)}
+            {shown.slice(1).map((p) => <span key={p.month} className="absolute inset-y-0 border-l border-dashed border-gray-200" style={{ left: `${p.x}%` }} />)}
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full overflow-visible">
+              <path d={line} fill="none" stroke="#3b82f6" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+            </svg>
+            {shown.slice(1).map((p) => (
+              <span key={p.month} className={`absolute h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-blue-500 ${p === last ? "bg-blue-500" : "bg-white"}`} style={{ left: `${p.x}%`, top: `${p.y}%` }} />
             ))}
-          </svg>
-
-          {/* X-axis Month Labels */}
-          <div className="flex justify-between text-[11px] font-medium text-gray-400 mt-2 px-4 select-none">
-            {months.map((m, idx) => (
-              <span key={idx}>{m}</span>
-            ))}
+            <span className="absolute -top-9 right-0 rounded border border-gray-100 bg-white px-2 py-0.5 text-[10px] leading-[15px] font-bold shadow-card">216,500 {t("EGP")}</span>
+          </div>
+          <div className="mt-3 flex justify-between text-[10px] leading-[15px] text-gray-400">
+            {shown.map((p) => <span key={p.month}>{t(p.month)}</span>)}
           </div>
         </div>
       </div>
-    </div>
+    </Card>
   );
 }

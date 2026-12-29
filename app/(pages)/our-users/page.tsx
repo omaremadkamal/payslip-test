@@ -1,3 +1,5 @@
+"use client";
+
 import Navbar from "@/app/components/Navbar";
 import UsersHero from "@/app/components/UsersHero";
 import UsersHR from "@/app/components/UsersHR";
@@ -5,17 +7,21 @@ import UsersAdmins from "@/app/components/UsersAdmins";
 import UsersAlignment from "@/app/components/UsersAlignment";
 import UsersBanner from "@/app/components/UsersBanner";
 import Footer from "@/app/components/Footer";
+import { useLanguage } from "@/app/context/LanguageContext";
 
-export default function OurUsersPage() {
+export default function UsersPage() {
+  const { dir } = useLanguage();
   return (
-    <main className="min-h-screen bg-white font-sans text-gray-900 overflow-x-hidden">
+    <div dir={dir} className="min-h-screen bg-white font-sans text-ink">
       <Navbar />
-      <UsersHero />
-      <UsersHR />
-      <UsersAdmins />
-      <UsersAlignment />
-      <UsersBanner />
+      <main>
+        <UsersHero />
+        <UsersHR />
+        <UsersAdmins />
+        <UsersAlignment />
+        <UsersBanner />
+      </main>
       <Footer />
-    </main>
+    </div>
   );
 }

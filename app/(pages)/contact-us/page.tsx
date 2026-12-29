@@ -1,17 +1,23 @@
+"use client";
+
 import Navbar from "@/app/components/Navbar";
 import ContactHero from "@/app/components/ContactHero";
 import ContactForm from "@/app/components/ContactForm";
 import ContactFAQ from "@/app/components/ContactFAQ";
 import Footer from "@/app/components/Footer";
+import { useLanguage } from "@/app/context/LanguageContext";
 
-export default function ContactUsPage() {
+export default function ContactPage() {
+  const { dir } = useLanguage();
   return (
-    <main className="min-h-screen bg-white font-sans text-gray-900 overflow-x-hidden">
+    <div dir={dir} className="min-h-screen bg-white font-sans text-ink">
       <Navbar />
-      <ContactHero />
-      <ContactForm />
-      <ContactFAQ />
-      <Footer />
-    </main>
+      <main>
+        <ContactHero />
+        <ContactForm />
+        <ContactFAQ />
+      </main>
+      <Footer cta={false} />
+    </div>
   );
 }
